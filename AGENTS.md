@@ -25,3 +25,9 @@ A small Spring Boot web app to view, book and cancel campus rooms.
 - Never delete or weaken an existing test without asking.
 - Use terms defined in GLOSSARY.md.
 - Keep this file up to date as the project evolves.
+
+## Layout
+- `src/main/java/com/example/demo/room` — `Room` entity and `RoomRepository`.
+- `src/main/java/com/example/demo/booking` — booking page (`GET /book`), booking creation (`POST /bookings`), confirmation (`GET /bookings/{id}`).
+- `src/main/resources/templates/booking` — Thymeleaf pages (`book.html`, `confirmation.html`).
+- `src/main/resources/data.sql` — seeds the initial Rooms.

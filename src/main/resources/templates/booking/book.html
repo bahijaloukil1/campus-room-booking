@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Book a room</title>
+</head>
+<body>
+	<h1>Book a room</h1>
+
+	<form th:action="@{/bookings}" th:object="${bookingForm}" method="post">
+		<p>
+			<label for="roomId">Room</label>
+			<select id="roomId" th:field="*{roomId}">
+				<option value="">-- Select a room --</option>
+				<option th:each="room : ${rooms}" th:value="${room.id}" th:text="${room.name}"></option>
+			</select>
+			<span th:if="${#fields.hasErrors('roomId')}" th:errors="*{roomId}"></span>
+		</p>
+
+		<p>
+			<label for="bookerName">Your name</label>
+			<input id="bookerName" type="text" th:field="*{bookerName}">
+			<span th:if="${#fields.hasErrors('bookerName')}" th:errors="*{bookerName}"></span>
+		</p>
+
+		<p>
+			<label for="startTime">Start</label>
+			<input id="startTime" type="datetime-local" th:field="*{startTime}">
+			<span th:if="${#fields.hasErrors('startTime')}" th:errors="*{startTime}"></span>
+		</p>
+
+		<p>
+			<label for="endTime">End</label>
+			<input id="endTime" type="datetime-local" th:field="*{endTime}">
+			<span th:if="${#fields.hasErrors('endTime')}" th:errors="*{endTime}"></span>
+		</p>
+
+		<button type="submit">Book</button>
+	</form>
+</body>
+</html>

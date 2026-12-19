@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Booking confirmed</title>
+</head>
+<body>
+	<h1>Booking confirmed</h1>
+
+	<dl>
+		<dt>Room</dt>
+		<dd th:text="${booking.room.name}">Room</dd>
+		<dt>Booker</dt>
+		<dd th:text="${booking.bookerName}">Name</dd>
+		<dt>Start</dt>
+		<dd th:text="${booking.startTime}">Start</dd>
+		<dt>End</dt>
+		<dd th:text="${booking.endTime}">End</dd>
+	</dl>
+
+	<p><a th:href="@{/book}">Book another room</a></p>
+</body>
+</html>
