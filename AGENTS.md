@@ -27,7 +27,9 @@ A small Spring Boot web app to view, book and cancel campus rooms.
 - Keep this file up to date as the project evolves.
 
 ## Layout
-- `src/main/java/com/example/demo/room` — `Room` entity and `RoomRepository`.
+- `src/main/java/com/example/demo/room` — `Room` entity, `RoomRepository`, `RoomController` (home page `GET /`), and `RoomSeeder` (idempotent startup seeding).
 - `src/main/java/com/example/demo/booking` — booking page (`GET /book`), booking creation (`POST /bookings`), confirmation (`GET /bookings/{id}`).
+- `src/main/resources/templates/room` — Thymeleaf home page (`home.html`).
 - `src/main/resources/templates/booking` — Thymeleaf pages (`book.html`, `confirmation.html`).
-- `src/main/resources/data.sql` — seeds the initial Rooms.
+- `src/main/resources/application.properties` — file-based H2 (`./db/campus-room-booking`), schema updated non-destructively (`ddl-auto=update`).
+- `src/test/resources/application.properties` — in-memory H2 for tests (`ddl-auto=create-drop`).

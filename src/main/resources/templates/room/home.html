@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Campus Rooms</title>
+</head>
+<body>
+	<h1>Campus Rooms</h1>
+
+	<ul>
+		<li th:each="room : ${rooms}" th:text="${room.name}">Room name</li>
+	</ul>
+
+	<p><a th:href="@{/book}">Book a room</a></p>
+</body>
+</html>
